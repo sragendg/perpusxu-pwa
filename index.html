@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id" data-theme="sepia" data-accent="teal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>perpusxu — Aplikasi Baca Novel dan Komik</title>
+  <meta name="description" content="Aplikasi baca katalog novel dan komik perpusxu: genre, pencarian, bookmark, riwayat, dan chapter offline.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="perpusxu">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke isi</a>
+  <div id="progressBar" class="progress-bar" aria-hidden="true"><span></span></div>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="perpusxu Beranda">
+      <img src="icons/icon-192.png" alt="" width="40" height="40">
+      <span><strong>perpusxu</strong><small>Novel &amp; Komik</small></span>
+    </a>
+    <form id="topSearch" class="top-search" role="search">
+      <label class="sr-only" for="topSearchInput">Cari seri atau chapter</label>
+      <input id="topSearchInput" type="search" placeholder="Cari judul, penulis, genre…" autocomplete="off">
+      <button type="submit" aria-label="Cari">⌕</button>
+    </form>
+    <div class="top-actions">
+      <button id="installTop" class="icon-button install-button" type="button" aria-label="Instal aplikasi" title="Instal aplikasi">⇩</button>
+      <button id="settingsTop" class="icon-button" type="button" aria-label="Pengaturan" title="Pengaturan">⚙</button>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <section class="loading-card" aria-live="polite">
+      <div class="loader" aria-hidden="true"></div>
+      <h1>Memuat katalog perpusxu…</h1>
+      <p>Mengambil seri dan chapter terbaru dari Blogger.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <a href="#/" data-nav="home"><span aria-hidden="true">⌂</span><small>Beranda</small></a>
+    <a href="#/genre" data-nav="genre"><span aria-hidden="true">▦</span><small>Genre</small></a>
+    <a href="#/bookmark" data-nav="bookmark"><span aria-hidden="true">⚑</span><small>Bookmark</small></a>
+    <a href="#/buku-saya" data-nav="library"><span aria-hidden="true">▤</span><small>Buku Saya</small></a>
+  </nav>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Pengaturan</h2>
+      <button id="sheetClose" class="icon-button" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div id="sheetBody" class="sheet-body"></div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <script src="app.js" defer></script>
+</body>
+</html>
